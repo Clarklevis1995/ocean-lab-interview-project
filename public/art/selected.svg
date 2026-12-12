@@ -1,0 +1,27 @@
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="20" height="20" fill="#DCE6E3"/>
+<g id="03.01   Switch administrator">
+<rect width="1440" height="960" transform="translate(-1271 -153)" fill="white"/>
+<g id="Account switcher" filter="url(#filter0_d_0_1)">
+<rect x="-312" y="-83" width="371" height="235" rx="14" fill="white"/>
+<rect x="-311.5" y="-82.5" width="370" height="234" rx="13.5" stroke="#D8E2DF"/>
+<g id="Alice at East">
+<rect x="-302" y="-30" width="351" height="80" rx="10" fill="#EFF5F2"/>
+<g id="Check">
+<path id="Icon" d="M16.6667 5L7.50004 14.1667L3.33337 10" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#006B53"/>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_1" x="-348" y="-111" width="443" height="307" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="8"/>
+<feGaussianBlur stdDeviation="18"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.0235294 0 0 0 0 0.117647 0 0 0 0 0.0941176 0 0 0 0.16 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_1"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_1" result="shape"/>
+</filter>
+</defs>
+</svg>

@@ -1,3 +1,6 @@
+import fastifyStatic from '@fastify/static'
+import { existsSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import Fastify from 'fastify'
 import { openDb } from './db.js'
 import { seed } from './seed.js'
@@ -21,8 +24,12 @@ export function buildApp({ path, mode = 'demo', logger = false }) {
   }
   const api = Fastify({ logger })
   api.addHook('onClose', async () => db.close())
+  const root = fileURLToPath(new URL('../dist/',import.meta.url))
+  if (existsSync(root + 'index.html')) api.register(fastifyStatic,{root})
   api.decorateRequest('actor', null)
-  api.addHook('onRequest', async (req) => {
+  api.addHook('onRequest', async (req,reply) => {
+    if (!req.routeOptions.url?.startsWith('/api/')) return
+    reply.header('Cache-Control', 'no-store')
     req.actor = actorFor(db, req.headers['x-actor'])
   })
   api.setErrorHandler((error, req, reply) => {

@@ -1,0 +1,29 @@
+<svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="21" height="21" fill="#DCE6E3"/>
+<g id="04.03   Safety 101   /   Review" clip-path="url(#clip0_0_1)">
+<rect width="1440" height="960" transform="translate(-892 -718.5)" fill="white"/>
+<g id="Issue certificates" filter="url(#filter0_d_0_1)">
+<rect width="600" height="960" transform="translate(-52 -718.5)" fill="white"/>
+<g id="Guidance">
+<rect x="-16" y="-31.5" width="528" height="84" rx="10" fill="#EFF5F2"/>
+<g id="Book open">
+<path id="Icon" d="M10.5 6.125C10.5 5.19674 10.1313 4.3065 9.47487 3.65013C8.8185 2.99375 7.92826 2.625 7 2.625H1.75V15.75H7.875C8.57119 15.75 9.23887 16.0266 9.73116 16.5188C10.2234 17.0111 10.5 17.6788 10.5 18.375M10.5 6.125V18.375M10.5 6.125C10.5 5.19674 10.8687 4.3065 11.5251 3.65013C12.1815 2.99375 13.0717 2.625 14 2.625H19.25V15.75H13.125C12.4288 15.75 11.7611 16.0266 11.2688 16.5188C10.7766 17.0111 10.5 17.6788 10.5 18.375" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#006B53"/>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_1" x="-88" y="-746.5" width="672" height="1032" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="8"/>
+<feGaussianBlur stdDeviation="18"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.0235294 0 0 0 0 0.117647 0 0 0 0 0.0941176 0 0 0 0.16 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_1"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_1" result="shape"/>
+</filter>
+<clipPath id="clip0_0_1">
+<rect width="1440" height="960" fill="white" transform="translate(-892 -718.5)"/>
+</clipPath>
+</defs>
+</svg>

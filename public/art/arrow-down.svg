@@ -1,0 +1,25 @@
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="16" height="16" fill="#DCE6E3"/>
+<g id="01.01   Certificate register   /   East">
+<rect width="1440" height="960" transform="translate(-913 -397.5)" fill="white"/>
+<g id="Certificate records">
+<g clip-path="url(#clip0_0_1)">
+<rect x="-803" y="-17.5" width="1220" height="540" rx="12" fill="white"/>
+<g id="Sort columns">
+<path d="M-803 -17.5H417V34.5H-803V-17.5Z" fill="#F0F5F2"/>
+<g id="Issued">
+<g id="Arrow down">
+<path id="Icon" d="M8.00004 3.33331V12.6666M3.33337 7.99998L8.00004 12.6666L12.6667 7.99998" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#006B53"/>
+</g>
+</g>
+</g>
+</g>
+<rect x="-803.5" y="-18" width="1221" height="541" rx="12.5" stroke="#D8E2DF"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_1">
+<rect x="-803" y="-17.5" width="1220" height="540" rx="12" fill="white"/>
+</clipPath>
+</defs>
+</svg>

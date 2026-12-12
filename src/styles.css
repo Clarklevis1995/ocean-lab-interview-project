@@ -1,0 +1,15 @@
+:root {
+  font: 16px/1.45 'DM Sans Variable', sans-serif;
+  --ink:#152f2c; --pine:#093d36; --muted:#526861; --green:#006b53;
+  --line:#d8e2df; --wash:#f0f5f2; --danger:#ac302f; --paper:#f8f3de;
+  color:var(--ink); background:white;
+}
+* { box-sizing:border-box }
+body,h1,h2,h3,p,dl,dd { margin:0 }
+h1,h2,h3 { font:600 30px/1.33 'Source Serif 4 Variable',serif;color:var(--pine);letter-spacing:-.6px }
+button,input,select { font:inherit;color:inherit }
+button, select { cursor:pointer }
+button { border:0;background:none;padding:0 }
+button:disabled { opacity:.5; cursor:default }
+button:focus-visible,select:focus-visible,input:focus-visible { outline:3px solid #198864;outline-offset:3px }
+img {display:block}

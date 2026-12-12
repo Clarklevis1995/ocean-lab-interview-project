@@ -1,0 +1,34 @@
+<svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="25" height="25" fill="#DCE6E3"/>
+<g id="05.01   Chen Yu   /   home" clip-path="url(#clip0_0_1)">
+<rect width="1440" height="960" transform="translate(-904 -159.5)" fill="white"/>
+<g id="Certificate details" filter="url(#filter0_d_0_1)">
+<rect width="600" height="960" transform="translate(-64 -159.5)" fill="white"/>
+<g id="Issued credential">
+<rect x="-28" y="-27.5" width="528" height="248" rx="14" fill="#F8F3DE"/>
+<g id="Award">
+<g id="Award_2" clip-path="url(#clip1_0_1)">
+<path id="Icon" d="M8.55212 14.4686L7.29171 23.9582L12.5 20.8332L17.7084 23.9582L16.448 14.4582M19.7917 8.33317C19.7917 12.3602 16.5271 15.6248 12.5 15.6248C8.47296 15.6248 5.20837 12.3602 5.20837 8.33317C5.20837 4.30609 8.47296 1.0415 12.5 1.0415C16.5271 1.0415 19.7917 4.30609 19.7917 8.33317Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#006B53"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_1" x="-100" y="-187.5" width="672" height="1032" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="8"/>
+<feGaussianBlur stdDeviation="18"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.0235294 0 0 0 0 0.117647 0 0 0 0 0.0941176 0 0 0 0.16 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_1"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_1" result="shape"/>
+</filter>
+<clipPath id="clip0_0_1">
+<rect width="1440" height="960" fill="white" transform="translate(-904 -159.5)"/>
+</clipPath>
+<clipPath id="clip1_0_1">
+<rect width="25" height="25" fill="white"/>
+</clipPath>
+</defs>
+</svg>
