@@ -1,18 +1,80 @@
 # Banksia Learning 多租户证书管理台
 
-前端使用 React、TypeScript、Vite，Fastify 提供网页与 API，数据保存在 SQLite 文件中。请在项目根目录执行命令。使用 Node.js 24.14+ 和 npm，本机验证版本为 Node.js 26.13.1、npm 11.20.0。
+**简体中文** · [English](README.en.md) · [产品需求](PRD.md) · [浏览器验收](verification/browser.md)
+
+管理员可以按租户查询证书、为整门课程批量发证、撤销证书和导出 CSV。**一个命令即可启动前端、后端和数据库**，无需单独安装 SQLite 或启动数据库服务。
 
 ## 一键启动
 
+准备 **Node.js 24.14.0 或更高版本**和 **npm**。首次安装需要网络或完整的 npm 缓存。以下命令使用 macOS、Linux 或 WSL 的 shell。已在仓库根目录时直接运行最后一行。
+
 ```sh
+git clone https://github.com/Clarklevis1995/ocean-lab-interview-project.git
+cd ocean-lab-interview-project
 ./scripts/start.sh
 ```
 
-这条命令按锁文件安装依赖、编译前端、初始化演示数据并启动服务。打开 [本地管理台](http://127.0.0.1:3000)，默认以 East 管理员 Alice 进入。点击右上角即可切换为 West 的 Bob。按 Ctrl+C 停止服务。已构建时可用 `npm start` 直接重启，保留已有数据。
+看到 `Server listening` 后打开 **[http://127.0.0.1:3000](http://127.0.0.1:3000)**。首次进入时，Alice 在 East 看到 `E-001`。从右上角切换到 Bob，West 仅显示 `W-001`。按 `Ctrl+C` 停止服务。
 
-默认演示库只有两张同名学员的证书，方便独立复核。要查看更接近设计稿的多页数据，请先构建前端，再执行 `npm run seed:review` 和 `DB_PATH=data/review.sqlite PORT=3100 npm start`，访问 [多页验收库](http://127.0.0.1:3100)。脚本不会覆盖已有验收库。需要全新副本时给两个命令指定同一个未占用的 DB_PATH。
+如果出现 `EADDRINUSE`，换个端口启动并打开 [http://127.0.0.1:3200](http://127.0.0.1:3200)。
 
-开发时可同时运行 `npm start` 与 `npm run dev`。Vite 开发服务器将 /api 代理至 127.0.0.1:3000。所有字体与图片均由本地提供。页面对照 [Banksia Learning 设计稿](https://www.figma.com/design/knZkKMZzZFeK0WsjgEf2Qd/?node-id=0-1)，按 PRD 使用每页 20 条、可选 CSV 状态列和带确认的撤销。
+```sh
+PORT=3200 ./scripts/start.sh
+```
+
+| 组件 | 启动脚本自动完成的工作 |
+| --- | --- |
+| 前端 | `npm ci` 按锁文件安装依赖，`npm run build` 检查 TypeScript 并用 Vite 将 React 应用构建到 `dist/`。 |
+| 数据库 | Node.js 内置 SQLite 创建 `data/demo.sqlite`、表及初始数据。重启保留发证、撤销及审计记录。 |
+| 后端 | Fastify 在同一个端口提供前端静态文件和 `/api` 接口。浏览器只需打开一个地址。 |
+
+构建后可用 `npm start` 快速重启。使用自定义端口或数据库时，重启也要传入相同的环境变量。前端代码或依赖变更后，重新运行 `./scripts/start.sh`。
+
+## 一键生成原始数据
+
+默认启动已包含演示数据。若只想生成数据库，在项目根目录任选一条命令即可。造数命令只用 Node.js 内置模块，可在启动服务前执行。
+
+| 用途 | 命令 | 默认文件 | 初始数据 |
+| --- | --- | --- | --- |
+| 基础演示 | `npm run seed` | `data/demo.sqlite` | 2 个租户、2 名管理员、3 门课程、7 条报名和 2 张证书 |
+| 分页与撤销验收 | `npm run seed:review` | `data/review.sqlite` | East 21 张，含 1 张已撤销证书，West 1 张 |
+| 批量导出压测 | `npm run seed:load` | `data/load.sqlite` | East 100,000 张，West 1 张含 LOAD 的对照证书 |
+
+### 切换数据集
+
+以下两条启动命令任选其一。首次运行验收库命令前，先执行一次 `npm run seed:review`。压测库首次启动会自动生成数据。
+
+```sh
+DB_PATH=data/review.sqlite PORT=3100 ./scripts/start.sh
+```
+
+```sh
+DATASET=load PORT=3200 ./scripts/start.sh
+```
+
+分别打开 [分页验收页](http://127.0.0.1:3100) 或 [压测数据页](http://127.0.0.1:3200)。在压测库中以 Alice 搜索 `LOAD` 应有 100,000 条结果。
+
+### 保留已有数据
+
+重复执行演示或压测造数命令时，`created: false` 表示复用原库。两种模式不能共用同一个文件。验收库脚本遇到已有文件会退出。若需从零演示，给新库取一个未用过的文件名即可。
+
+```sh
+npm run seed -- --db data/fresh.sqlite
+DB_PATH=data/fresh.sqlite ./scripts/start.sh
+```
+
+压测造数也支持 `-- --db`。自定义验收库使用 `DB_PATH=data/review2.sqlite npm run seed:review`，启动时传入相同的 `DB_PATH`。
+
+## 前后端分开开发
+
+需要前端热更新时，先在终端一运行以下命令。Fastify 使用默认 3000 端口并自动打开演示库。
+
+```sh
+npm ci --no-fund --no-audit --ignore-scripts
+npm start
+```
+
+在终端二运行 `npm run dev`，打开 Vite 输出的地址。Vite 将 `/api` 代理到 `http://127.0.0.1:3000`。若修改后端端口，请同步更新 [Vite 配置](vite.config.js)。页面参照 [Banksia Learning 设计稿](https://www.figma.com/design/knZkKMZzZFeK0WsjgEf2Qd/?node-id=0-1)，按 PRD 每页显示 20 条，支持可选 CSV 状态列和撤销确认。
 
 ## 快速验证
 
@@ -28,22 +90,9 @@
 
 全量模式追加真实 HTTP 压测，自动造数、启动两个独立的 Fastify 实例、检查数据并关闭服务。需要允许 127.0.0.1 两个临时端口。测试结束后自动清理临时数据库，正常运行不会写入 data/。安装依赖后也可分别执行 `npm test`、`npm run test:load` 或 `npm run test:coverage`。覆盖率命令只统计快速测试。
 
-## 一键生成原始数据
-
-| 命令 | 默认文件 | 初始数据 |
-| --- | --- | --- |
-| `npm run seed` | `data/demo.sqlite` | 两个租户、两名管理员、三门课程、七条报名、两张证书和对应审计 |
-| `npm run seed:load` | `data/load.sqlite` | East 100,000 张证书，West 一张也含 LOAD 的对照证书 |
-
-两个命令只依赖 Node 内置模块。整套初始化在同一事务中提交。重复执行时输出 `created:false` 和当前数量，保留已有业务修改。同一文件禁止混用两种数据集。要重新获得一份原始数据，可用 `npm run seed -- --db data/another.sqlite` 指定新文件。压测库同样支持 `-- --db`。
-
 ## API 调用示例
 
-```sh
-npm start
-```
-
-启动时自动初始化演示库。默认监听 http://127.0.0.1:3000 。指定 `DATASET=load npm start` 可检查压测库。可选环境变量 `PORT` 和 `DB_PATH` 分别指定端口和对应数据集的文件路径。
+保持服务运行，在另一终端执行。若使用其他端口，请同步修改 `base`。
 
 请求头 `X-Actor` 可取 `alice@east.test` 或 `bob@west.test`。仅供本地演示，身份由客户端选择。以下示例会写入演示库，重复请求同一键返回同一批次结果。
 
@@ -77,7 +126,6 @@ curl -sS -H "$actor" "$base/certificates.csv?q=Chen&includeStatus=true"
 2. 预期数据独立于查询生成。对 0 至 99,999 的序号 i，姓名为 User 加三位补零的 i 取模 100，证书为 LOAD- 加六位补零的 i。课程为 Safety 101，本地日期为 2026-01-11。按姓名组、再按序号遍历，逐行校验四列，并比较两次 SHA-256。改搜 User00，按姓名降序须有 10,000 条，同名仍按 ID 升序。
 3. 在另一次带状态的导出启动后，向两个实例发出 128 个并发写请求。12 次同键请求为 E2 中 5,000 名合格学员发证，16 次不同键请求竞争 E1 的两个合格名额，100 次撤销命中 25 张不同证书。压测库与演示库初始报名状态有差异，压测库的初始 East 证书均属于 EL 课程。
 4. 正在导出的快照仍应全部有效，新查已撤销证书应显示 REVOKED。逐人比对 E2 的返回值与落库记录。期末两租户合计 105,003 张证书、105,003 条 ISSUE 和 25 条 REVOKE。执行 SQLite 完整性及外键检查，核对业务唯一性、报名完成情况、批次计数、证书与审计一一对应。
-
 5. 再向两实例发送 32 个交错请求，覆盖原键原文重放、原键换课、原键更改字段及跨租户调用。要求原始结果保持不变，冲突返回 409、跨租户返回 404。不得新增批次、证书或审计。
 
 ## 管理员端到端验收
