@@ -105,17 +105,23 @@ test('A5/A7 local display, repeat revoke and both export formats', async (t) => 
   consistent(db)
 })
 
-test('course counts, serial preview and stable per-tenant numbering including empty rosters',async t=>{
-  const {db,send}=setup(t)
+test('course counts, serial preview and stable per-tenant numbering including empty rosters', async (t) => {
+  const { db, send } = setup(t)
   db.exec("INSERT INTO courses VALUES ('East','E3','Empty')")
-  const courses=await send('courses')
-  assert.deepEqual(courses.map(c=>c.enrolments),[3,1,0])
-  const empty=await send('issuances',{body:{courseId:'E3'},key:'empty'})
-  assert.deepEqual(empty.outcomes,[])
-  const data=await send('issuances',{body:{courseId:'E1'},key:'key'})
-  assert.equal(data.outcomes[0].serial,'E-002')
-  assert.equal(data.outcomes[2].serial,'E-001')
-  assert.equal((await send('courses/E1/enrollments'))[0].serial,'E-002')
-  assert.equal((await send('issuances',{actor:bob,body:{courseId:'W1'},key:'key'})).outcomes[0].serial,'W-002')
+  const courses = await send('courses')
+  assert.deepEqual(
+    courses.map((c) => c.enrolments),
+    [3, 1, 0],
+  )
+  const empty = await send('issuances', { body: { courseId: 'E3' }, key: 'empty' })
+  assert.deepEqual(empty.outcomes, [])
+  const data = await send('issuances', { body: { courseId: 'E1' }, key: 'key' })
+  assert.equal(data.outcomes[0].serial, 'E-002')
+  assert.equal(data.outcomes[2].serial, 'E-001')
+  assert.equal((await send('courses/E1/enrollments'))[0].serial, 'E-002')
+  assert.equal(
+    (await send('issuances', { actor: bob, body: { courseId: 'W1' }, key: 'key' })).outcomes[0].serial,
+    'W-002',
+  )
   consistent(db)
 })

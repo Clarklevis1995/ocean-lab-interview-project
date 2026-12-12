@@ -99,8 +99,12 @@ export function issue(db, actor, key, body) {
     const rows = roster(db, tenant, body.courseId)
     // The IMMEDIATE transaction serialises allocation across app instances.
     const prefix = tenant[0] + '-'
-    let sequence = db.prepare(`SELECT coalesce(max(CAST(substr(serial,3) AS INTEGER)),0) AS n
-      FROM certificates WHERE tenant=? AND serial GLOB ?`).get(tenant,prefix+'[0-9]*').n
+    let sequence = db
+      .prepare(
+        `SELECT coalesce(max(CAST(substr(serial,3) AS INTEGER)),0) AS n
+      FROM certificates WHERE tenant=? AND serial GLOB ?`,
+      )
+      .get(tenant, prefix + '[0-9]*').n
     const operationId = randomUUID()
     const time = new Date().toISOString()
     const date = localTime(time, timezone).slice(0, 10)
@@ -122,7 +126,7 @@ export function issue(db, actor, key, body) {
       }
       db.exec('SAVEPOINT one_learner')
       try {
-        const serial = prefix + String(++sequence).padStart(3,'0')
+        const serial = prefix + String(++sequence).padStart(3, '0')
         const { lastInsertRowid: certificateId } = requireWrite(
           cert.run(tenant, body.courseId, learnerId, serial, time, date),
         )

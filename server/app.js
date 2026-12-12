@@ -24,10 +24,10 @@ export function buildApp({ path, mode = 'demo', logger = false }) {
   }
   const api = Fastify({ logger })
   api.addHook('onClose', async () => db.close())
-  const root = fileURLToPath(new URL('../dist/',import.meta.url))
-  if (existsSync(root + 'index.html')) api.register(fastifyStatic,{root})
+  const root = fileURLToPath(new URL('../dist/', import.meta.url))
+  if (existsSync(root + 'index.html')) api.register(fastifyStatic, { root })
   api.decorateRequest('actor', null)
-  api.addHook('onRequest', async (req,reply) => {
+  api.addHook('onRequest', async (req, reply) => {
     if (!req.routeOptions.url?.startsWith('/api/')) return
     reply.header('Cache-Control', 'no-store')
     req.actor = actorFor(db, req.headers['x-actor'])
@@ -41,9 +41,13 @@ export function buildApp({ path, mode = 'demo', logger = false }) {
     return reply.code(503).send({ error: 'Service unavailable' })
   })
   api.get('/api/courses', async (req) =>
-    db.prepare(`SELECT c.id,c.title, (SELECT count(*) FROM enrollments e
+    db
+      .prepare(
+        `SELECT c.id,c.title, (SELECT count(*) FROM enrollments e
       WHERE e.tenant=c.tenant AND e.course=c.id) AS enrolments
-      FROM courses c WHERE c.tenant=? ORDER BY c.id`).all(req.actor.tenant),
+      FROM courses c WHERE c.tenant=? ORDER BY c.id`,
+      )
+      .all(req.actor.tenant),
   )
   api.get('/api/courses/:id/enrollments', async (req) => roster(db, req.actor.tenant, req.params.id))
   api.get('/api/certificates', async (req) => list(db, req.actor, req.query))
