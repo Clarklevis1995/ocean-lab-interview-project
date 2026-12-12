@@ -1,0 +1,2 @@
+session_id,tool,model,started_at,ended_at,export_file,purpose,related_commits
+01a269ed-ea17-7a50-a65c-925407e08dd5,Codex,gpt-6.3-astra,2026-12-12T19:05:29.369+08:00,2026-12-12T20:08:14.896+08:00,ai/sessions/01a269ed-ea17-7a50-a65c-925407e08dd5.jsonl,需求与 PRD、开发、验证、交付与本次轨迹导出,aadefc2 66e3ed2 876a772 20c4e74 a3473ae 9e1a2df f889533 54b1aa9 d85df3e d70b95d 126cae3 f4b2b5f 3b39146 2121b27

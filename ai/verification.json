@@ -1,0 +1,47 @@
+{
+  "source_counts_match": true,
+  "unmatched_calls": 0,
+  "session_id": "01a269ed-ea17-7a50-a65c-925407e08dd5",
+  "through": "2026-12-12T20:08:14.896+08:00",
+  "last_event": "message",
+  "segments": [
+    573,
+    1398
+  ],
+  "counts": {
+    "session_meta": 2,
+    "task_started": 11,
+    "user": 19,
+    "assistant": 47,
+    "custom_tool_call": 182,
+    "CommandExecution": 149,
+    "custom_tool_call_output": 182,
+    "McpToolCall": 104,
+    "ImageView": 38,
+    "task_complete": 8,
+    "function_call": 58,
+    "function_call_output": 60,
+    "FileChange": 1,
+    "turn_aborted": 2
+  },
+  "tools": [
+    "browser_tabs",
+    "codex_app.load_workspace_dependencies",
+    "codex_apps.figma.create_session",
+    "codex_apps.figma.download_assets",
+    "codex_apps.figma.get_design_context",
+    "codex_apps.figma.get_interaction_context",
+    "codex_apps.figma.get_metadata",
+    "codex_apps.github.get_profile",
+    "codex_apps.github.get_repo",
+    "cua_repl.js",
+    "exec",
+    "js",
+    "request_user_input_async",
+    "send_message_to_user_async",
+    "sleep",
+    "wait"
+  ],
+  "events": 863,
+  "sha256": "e583dd487adcaf05690a8eeb82d70d517f5b837077332505a7d4fe5d1e69c991"
+}
