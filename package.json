@@ -1,0 +1,25 @@
+{
+  "name": "ocean-certificate-console",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=24.14.0"
+  },
+  "scripts": {
+    "start": "node server/main.js",
+    "seed": "node scripts/seed.js",
+    "seed:load": "node scripts/seed.js --load",
+    "test": "node --test test/*.test.js",
+    "test:load": "node --test test/load.acceptance.js",
+    "test:all": "npm test && npm run test:load",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include='server/*.js' test/*.test.js"
+  },
+  "dependencies": {
+    "csv-stringify": "^6.5.2",
+    "fastify": "5.12.9"
+  },
+  "devDependencies": {
+    "csv-parse": "^6.0.0"
+  }
+}
