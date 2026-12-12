@@ -1,3 +1,4 @@
+import {Export} from './Export'
 import {Issue} from './Issue'
 import {Details} from './Details'
 import {useState} from 'react'
@@ -44,6 +45,7 @@ export function Register({actor}:{actor:Actor}) {
         <input aria-label="Search by learner name or serial number" placeholder="Search by learner name or serial number" value={draft} onChange={e=>setDraft(e.target.value)} />
         {(draft||filter.q)&&<button type="button" onClick={clear} aria-label="Clear search"><Icon name="clear"/></button>}
       </form>
+      <Export actor={actor} filter={filter} total={data?.total??0}/>
       <button className="btn primary" onClick={()=>setIssue(true)}><Icon name="plus"/>Issue certificates</button>
     </div>
     <section className="records" aria-label="Certificate records" aria-busy={!data&&!failed}>

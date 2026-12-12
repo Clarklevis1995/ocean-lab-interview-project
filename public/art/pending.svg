@@ -1,0 +1,26 @@
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="20" height="20" fill="#DCE6E3"/>
+<g id="06.02   Export in progress   /   home" clip-path="url(#clip0_0_1)">
+<rect width="1440" height="960" transform="translate(-510 -883)" fill="white"/>
+<g id="Download progress" filter="url(#filter0_d_0_1)">
+<rect x="-20" y="-21" width="460" height="62" rx="11" fill="#093D36"/>
+<g id="Download">
+<path id="Icon" d="M17.5 12.5V15.8333C17.5 16.2754 17.3244 16.6993 17.0118 17.0118C16.6993 17.3244 16.2754 17.5 15.8333 17.5H4.16667C3.72464 17.5 3.30072 17.3244 2.98816 17.0118C2.67559 16.6993 2.5 16.2754 2.5 15.8333V12.5M14.1667 8.33333L10 12.5L5.83333 8.33333M10 12.5V2.5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#FFCF67"/>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_1" x="-56" y="-49" width="532" height="134" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="8"/>
+<feGaussianBlur stdDeviation="18"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.0235294 0 0 0 0 0.117647 0 0 0 0 0.0941176 0 0 0 0.16 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_1"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_1" result="shape"/>
+</filter>
+<clipPath id="clip0_0_1">
+<rect width="1440" height="960" fill="white" transform="translate(-510 -883)"/>
+</clipPath>
+</defs>
+</svg>

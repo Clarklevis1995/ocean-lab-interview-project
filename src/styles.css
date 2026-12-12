@@ -197,3 +197,11 @@ dd{font-weight:600;text-align:right;overflow-wrap:anywhere}
  .learner .badge {min-width:0;padding:4px 8px}
  .learner>.avatar{display:none}
 }
+.toggle{display:flex;align-items:center;gap:10px;font-weight:600;cursor:pointer;margin-top:22px}
+.toggle input{accent-color:var(--green);width:18px;height:18px;margin:0}
+.toggle + .guide {margin-top:20px}
+.toast{position:fixed;bottom:36px;left:50%;transform:translateX(-50%);background:var(--pine);color:white;display:flex;align-items:center;gap:14px;font-weight:600;border-radius:11px;padding:18px 22px;min-height:64px;width:max-content;max-width:90vw;box-shadow:0 8px 18px #061e1829;z-index:3}
+@media(min-width:931px){
+  .toolbar>.primary{min-width:197px}
+  .toolbar>.export{min-width:157px}
+}
