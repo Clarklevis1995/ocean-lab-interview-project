@@ -1,3 +1,4 @@
+import {Details} from './Details'
 import {useState} from 'react'
 import {type Actor,type Filter,type Page,type Sort,useQuery} from './api'
 import {Avatar,Status,Icon,dateLabel,State} from './ui'
@@ -18,6 +19,7 @@ function Pager({data,move}:{data:Page;move:(page:number)=>void}){
 }
 
 export function Register({actor}:{actor:Actor}) {
+  const [detail,setDetail]=useState<number|null>(null)
   const [draft,setDraft]=useState('')
   const [filter,setFilter]=useState<Filter>({q:'',sort:'issuedDate',dir:'desc'})
   const [page,setPage]=useState(1)
@@ -43,10 +45,10 @@ export function Register({actor}:{actor:Actor}) {
     </div>
     <section className="records" aria-label="Certificate records" aria-busy={!data&&!failed}>
       <div className="scroll"><table><thead><tr>{heading('learnerName','Learner')}<th scope="col">Course</th>{heading('serial','Serial number')}{heading('issuedDate','Issued')}<th scope="col">Status</th><th aria-label="Details"/></tr></thead>
-      <tbody>{data?.items.map(c=><tr key={c.id}>
+      <tbody>{data?.items.map(c=><tr key={c.id} onClick={()=>setDetail(c.id)}>
         <td><div className="person"><Avatar name={c.learnerName}/>{c.learnerName}</div></td>
         <td>{c.courseTitle}</td>
-        <td><span className="link">{c.serial}</span></td>
+        <td><button className="link" aria-label={"Certificate "+c.serial}>{c.serial}</button></td>
         <td>{dateLabel(c.issuedDate)}<time>{c.issuedLocal.slice(-5)}</time></td>
         <td><Status value={c.status}/></td><td><Icon name="chevron-right"/></td>
       </tr>)}</tbody></table></div>
@@ -56,5 +58,6 @@ export function Register({actor}:{actor:Actor}) {
       filter.q?<State icon="empty" title="No matching certificates" body="Check the spelling or try a different serial number." action="Clear search" onAction={clear}/>:
       <State icon="empty" title="No certificates" body="Issue certificates to eligible learners to get started."/>}
     </section>
+    {detail!==null&&<Details actor={actor} id={detail} changed={reload} close={()=>setDetail(null)}/>}
   </main>
 }
