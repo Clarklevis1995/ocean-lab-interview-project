@@ -1,0 +1,64 @@
+
+> ocean-certificate-console@0.1.0 test:all
+> npm test && npm run test:load
+
+
+> ocean-certificate-console@0.1.0 test
+> node --test test/*.test.js
+
+✔ A1 actor header, course scope, roster, list, CSV, detail, issue and revoke isolation (60.453667ms)
+✔ A2/A3/A4 concurrent same key, key misuse and service restart (8.5645ms)
+✔ invalid input and database exceptions return explicit HTTP codes, no partial write (5.942625ms)
+✔ A5/A7 local display, repeat revoke and both export formats (22.643666ms)
+✔ course counts, serial preview and stable per-tenant numbering including empty rosters (4.869917ms)
+✔ existing key cannot disclose another tenant’s roster through a mismatch response (4.254458ms)
+✔ anonymous API calls fail on every route, responses cannot be cached between administrators (3.499041ms)
+✔ startup picks separate files, validates settings and rejects wrong dataset (4.004625ms)
+✔ one-click seed CLI works in an empty directory and keeps existing data (59.183083ms)
+✔ startup releases the database when the HTTP listener cannot start (2.069ms)
+✔ startup binds to loopback and respects DATASET, DB_PATH and PORT (2.180583ms)
+✔ review fixture spans two pages without replacing prior state or accessing the demo (66.282875ms)
+✔ seed is repeatable and mode mixing cannot contaminate the demo database (5.781958ms)
+✔ SQLite enforces composite ownership, serial, enrollment, event and status constraints (2.760875ms)
+✔ A1 actor and roster are tenant scoped, overlapping learner IDs do not merge (2.211375ms)
+✔ A2 canonical payload ignores property order, retains nested business values and array order (0.543167ms)
+✔ A2/A3 replay survives reconnection and conflicts preserve first result (11.533708ms)
+✔ A4 each eligibility branch has an explicit reason (0.076208ms)
+✔ A4 one failed audit rolls back only that learner, replay and new-key retry differ (3.911ms)
+✔ batch result failure leaves no partial writes and same key can be retried (2.8745ms)
+✔ A5 summer and winter offsets, Sydney repeated clock hour (0.228125ms)
+✔ A7 revoke is atomic with audit, repeat and new batch cannot restore the certificate (3.481666ms)
+✔ rollback preserves the original error and leaves connection usable (2.085833ms)
+✔ silent database trigger suppression never reports a successful unaudited write (2.966375ms)
+✔ sort fields are allowlisted, pagination and status flag validated (0.702916ms)
+✔ literal search, pages, total, tie breaker and tenant-local date sorting (14.317834ms)
+✔ CSV round-trips quotes, commas, line breaks, Unicode and empty results (3.088083ms)
+✔ export worker propagates read errors, early cancellation closes its connection (15.799125ms)
+✔ exact and partial CSV chunks retain one header at 999/1000/1001/2000 rows (17.782334ms)
+✔ CSV cursor uses one snapshot when another SQLite connection commits between chunks (5.149416ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 201.873709
+
+> ocean-certificate-console@0.1.0 test:load
+> node --test test/load.acceptance.js
+
+✔ A6 real HTTP, 100k x 2, subset, concurrent readers and two independent writers (2282.332458ms)
+ℹ concurrent list finished at 157 ms after export started
+ℹ {"query":"q=LOAD&sort=learnerName&dir=asc","ms":266,"bytes":4200051,"sha256":"2cd0da57bf6ac7f53c6546a32b7bce2bcc160d54dea5dfe1b4ca3ed3191186e7"}
+ℹ {"query":"q=LOAD&sort=learnerName&dir=asc","ms":191,"bytes":4200051,"sha256":"2cd0da57bf6ac7f53c6546a32b7bce2bcc160d54dea5dfe1b4ca3ed3191186e7"}
+ℹ {"query":"q=User00&sort=learnerName&dir=desc","ms":61,"bytes":420051,"sha256":"4b3cf3ba0db3b99bf5d2b75d759c034986b5b86bbcef303a0eb63a0e36c09ccd"}
+ℹ {"writeRequests":128,"replayAndConflictRequests":32,"writeMs":194,"certificates":105003,"revocations":25,"integrity":"ok"}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2326.777583

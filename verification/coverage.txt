@@ -1,0 +1,60 @@
+
+> ocean-certificate-console@0.1.0 test:coverage
+> node --test --experimental-test-coverage --test-coverage-include='server/*.js' test/*.test.js
+
+✔ A1 actor header, course scope, roster, list, CSV, detail, issue and revoke isolation (72.476584ms)
+✔ A2/A3/A4 concurrent same key, key misuse and service restart (8.03425ms)
+✔ invalid input and database exceptions return explicit HTTP codes, no partial write (4.524542ms)
+✔ A5/A7 local display, repeat revoke and both export formats (24.489875ms)
+✔ course counts, serial preview and stable per-tenant numbering including empty rosters (5.480292ms)
+✔ existing key cannot disclose another tenant’s roster through a mismatch response (5.119375ms)
+✔ anonymous API calls fail on every route, responses cannot be cached between administrators (3.614542ms)
+✔ startup picks separate files, validates settings and rejects wrong dataset (5.151375ms)
+✔ one-click seed CLI works in an empty directory and keeps existing data (70.056541ms)
+✔ startup releases the database when the HTTP listener cannot start (2.219292ms)
+✔ startup binds to loopback and respects DATASET, DB_PATH and PORT (1.792833ms)
+✔ review fixture spans two pages without replacing prior state or accessing the demo (74.073542ms)
+✔ seed is repeatable and mode mixing cannot contaminate the demo database (4.818583ms)
+✔ SQLite enforces composite ownership, serial, enrollment, event and status constraints (2.458375ms)
+✔ A1 actor and roster are tenant scoped, overlapping learner IDs do not merge (2.291959ms)
+✔ A2 canonical payload ignores property order, retains nested business values and array order (0.625375ms)
+✔ A2/A3 replay survives reconnection and conflicts preserve first result (11.636417ms)
+✔ A4 each eligibility branch has an explicit reason (0.073ms)
+✔ A4 one failed audit rolls back only that learner, replay and new-key retry differ (3.946375ms)
+✔ batch result failure leaves no partial writes and same key can be retried (3.319167ms)
+✔ A5 summer and winter offsets, Sydney repeated clock hour (0.2355ms)
+✔ A7 revoke is atomic with audit, repeat and new batch cannot restore the certificate (4.036875ms)
+✔ rollback preserves the original error and leaves connection usable (2.405458ms)
+✔ silent database trigger suppression never reports a successful unaudited write (3.769333ms)
+✔ sort fields are allowlisted, pagination and status flag validated (0.985709ms)
+✔ literal search, pages, total, tie breaker and tenant-local date sorting (14.549083ms)
+✔ CSV round-trips quotes, commas, line breaks, Unicode and empty results (2.931708ms)
+✔ export worker propagates read errors, early cancellation closes its connection (18.239916ms)
+✔ exact and partial CSV chunks retain one header at 999/1000/1001/2000 rows (34.280208ms)
+✔ CSV cursor uses one snapshot when another SQLite connection commits between chunks (13.815125ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 232.237375
+ℹ start of coverage report
+ℹ ------------------------------------------------------------------
+ℹ file              | line % | branch % | funcs % | uncovered lines
+ℹ ------------------------------------------------------------------
+ℹ server            |        |          |         | 
+ℹ  app.js           | 100.00 |    95.24 |  100.00 | 
+ℹ  csv.js           | 100.00 |   100.00 |  100.00 | 
+ℹ  db.js            | 100.00 |   100.00 |  100.00 | 
+ℹ  domain.js        | 100.00 |   100.00 |  100.00 | 
+ℹ  export-worker.js | 100.00 |   100.00 |  100.00 | 
+ℹ  export.js        | 100.00 |    90.91 |  100.00 | 
+ℹ  main.js          |  88.89 |    92.86 |   66.67 | 25-27
+ℹ  query.js         | 100.00 |   100.00 |  100.00 | 
+ℹ  seed.js          |  77.19 |    90.00 |  100.00 | 32-44
+ℹ ------------------------------------------------------------------
+ℹ all files         |  97.11 |    97.47 |   98.11 | 
+ℹ ------------------------------------------------------------------
+ℹ end of coverage report

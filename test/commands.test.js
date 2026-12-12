@@ -7,7 +7,7 @@ import { join } from 'node:path'
 import { openDb } from '../server/db.js'
 import { settings, start } from '../server/main.js'
 import { buildApp } from '../server/app.js'
-import { fixture, count } from './helpers.js'
+import { fixture, count, consistent } from './helpers.js'
 
 test('startup picks separate files, validates settings and rejects wrong dataset', (t) => {
   assert.deepEqual(settings({}), { mode: 'demo', path: 'data/demo.sqlite', port: 3000 })
@@ -62,4 +62,25 @@ test('startup binds to loopback and respects DATASET, DB_PATH and PORT', async (
   assert.equal(result.url, 'http://127.0.0.1:10001')
   assert.deepEqual(factory.mock.calls[0].arguments, [{ path, mode: 'demo', logger: false }])
   assert.deepEqual(listen.mock.calls[0].arguments, [{ host: '127.0.0.1', port: 10001 }])
+})
+
+test('review fixture spans two pages without replacing prior state or accessing the demo', (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'ocean-review-'))
+  t.after(() => rmSync(dir, { recursive: true, force: true }))
+  const path = join(dir, 'review.sqlite')
+  const create = () =>
+    execFileSync(process.execPath, ['scripts/review.js'], {
+      env: { ...process.env, DB_PATH: path },
+      stdio: 'pipe',
+    })
+  create()
+  assert.throws(create, /already exists/)
+  const db = openDb(path, true)
+  try {
+    assert.equal(count(db, "certificates WHERE tenant='East'"), 21)
+    assert.equal(count(db, "certificates WHERE status='REVOKED'"), 1)
+    consistent(db)
+  } finally {
+    db.close()
+  }
 })

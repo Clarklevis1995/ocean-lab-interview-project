@@ -125,3 +125,43 @@ test('course counts, serial preview and stable per-tenant numbering including em
   )
   consistent(db)
 })
+
+test('existing key cannot disclose another tenant’s roster through a mismatch response', async (t) => {
+  const { send, db } = setup(t)
+  const original = await send('issuances', { actor: bob, key: 'original', body: { courseId: 'W1' } })
+  const bad = { actor: bob, key: 'original', code: 404 }
+  assert.deepEqual(
+    await send('issuances', { ...bad, body: { courseId: 'E1' } }),
+    await send('issuances', { ...bad, body: { courseId: 'unknown' } }),
+  )
+  assert.deepEqual(
+    await send('issuances', { actor: bob, key: 'original', body: { courseId: 'W1' } }),
+    original,
+  )
+  consistent(db)
+})
+
+test('anonymous API calls fail on every route, responses cannot be cached between administrators', async (t) => {
+  const { path } = fixture(t)
+  const app = buildApp({ path })
+  try {
+    for (const url of [
+      'courses',
+      'courses/E1/enrollments',
+      'certificates',
+      'certificates.csv',
+      'certificates/1',
+      'issuances',
+      'certificates/1/revoke',
+    ]) {
+      const method = url === 'issuances' || url.endsWith('revoke') ? 'POST' : 'GET'
+      const r = await app.inject({ url: '/api/' + url, method })
+      assert.equal(r.statusCode, 401)
+      assert.equal(r.headers['cache-control'], 'no-store')
+    }
+    const ok = await app.inject({ url: '/api/certificates', headers: { 'x-actor': alice } })
+    assert.equal(ok.headers['cache-control'], 'no-store')
+  } finally {
+    await app.close()
+  }
+})

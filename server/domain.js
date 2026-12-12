@@ -46,10 +46,18 @@ export function fingerprint(body) {
     .digest('hex')
 }
 
-export function roster(db, tenant, course) {
+function checkCourse(db, tenant, course) {
   if (!db.prepare('SELECT 1 FROM courses WHERE tenant=? AND id=?').get(tenant, course)) {
     throw new ApiError(404, 'Not found')
   }
+}
+
+export function roster(db, tenant, course) {
+  checkCourse(db, tenant, course)
+  return readRoster(db, tenant, course)
+}
+
+function readRoster(db, tenant, course) {
   return db
     .prepare(
       `SELECT e.learner AS learnerId,l.name AS learnerName,e.completed,c.status,c.serial
@@ -86,6 +94,7 @@ export function issue(db, actor, key, body) {
   const hash = fingerprint(body)
   const requestKey = 'api:' + key
   return transaction(db, () => {
+    checkCourse(db, tenant, body.courseId)
     const prior = db
       .prepare(
         `SELECT fingerprint,result FROM operations
@@ -96,15 +105,15 @@ export function issue(db, actor, key, body) {
       if (prior.fingerprint !== hash) throw new ApiError(409, 'Idempotency key conflict')
       return JSON.parse(prior.result)
     }
-    const rows = roster(db, tenant, body.courseId)
+    const rows = readRoster(db, tenant, body.courseId)
     // The IMMEDIATE transaction serialises allocation across app instances.
     const prefix = tenant[0] + '-'
     let sequence = db
       .prepare(
         `SELECT coalesce(max(CAST(substr(serial,3) AS INTEGER)),0) AS n
-      FROM certificates WHERE tenant=? AND serial GLOB ?`,
+      FROM certificates WHERE tenant=? AND substr(serial,1,2)=? AND serial GLOB ?`,
       )
-      .get(tenant, prefix + '[0-9]*').n
+      .get(tenant, prefix, prefix + '[0-9]*').n
     const operationId = randomUUID()
     const time = new Date().toISOString()
     const date = localTime(time, timezone).slice(0, 10)

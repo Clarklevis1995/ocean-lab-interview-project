@@ -16,7 +16,7 @@ async function serve(path, workers) {
   return url + '/api/'
 }
 
-async function request(base, route, { actor = alice, key, body, post = false } = {}) {
+async function request(base, route, { actor = alice, key, body, post = false, expected = 200 } = {}) {
   const headers = { 'x-actor': actor }
   if (key) headers['idempotency-key'] = key
   if (body) headers['content-type'] = 'application/json'
@@ -26,7 +26,7 @@ async function request(base, route, { actor = alice, key, body, post = false } =
     body: JSON.stringify(body),
     signal: AbortSignal.timeout(60000),
   })
-  assert.equal(response.status, 200, route + ' HTTP ' + response.status)
+  assert.equal(response.status, expected, route + ' HTTP ' + response.status)
   return response
 }
 
@@ -179,6 +179,26 @@ test(
     assert.equal(count(db, 'operations'), 2 + 1 + 16)
     assert.equal(count(db, 'certificates'), 105003)
     assert.equal(count(db, "certificates WHERE tenant='West'"), 1)
+    // Race a replay with conflicting payloads and foreign actors on both connections.
+    await burst(32, async (server, i) => {
+      const variant = Math.floor(i / 2) % 4
+      if (variant === 0) {
+        assert.deepEqual(await bulk(server, 'shared', 'E2'), same[0])
+      } else {
+        const foreign = variant === 1
+        const body = variant === 2 ? { courseId: 'E1' } : { courseId: 'E2', extra: true }
+        const response = await request(server, 'issuances', {
+          key: 'shared',
+          actor: foreign ? bob : alice,
+          body,
+          expected: foreign ? 404 : 409,
+        })
+        assert.ok((await response.json()).error)
+      }
+    })
+    assert.equal(count(db, 'operations'), 19)
+    assert.equal(count(db, 'certificates'), 105003)
+    assert.equal(count(db, 'audit'), 105028)
     const stored = db
       .prepare("SELECT id,serial,learner FROM certificates WHERE course='E2' ORDER BY learner")
       .all()
@@ -192,6 +212,7 @@ test(
     t.diagnostic(
       JSON.stringify({
         writeRequests: 128,
+        replayAndConflictRequests: 32,
         writeMs,
         certificates: 105003,
         revocations: 25,

@@ -67,6 +67,8 @@ export function schema(db) {
       FOREIGN KEY(tenant,course,learner) REFERENCES enrollments(tenant,course,learner)
     ) STRICT;
     CREATE INDEX IF NOT EXISTS by_date ON certificates(tenant,local_date DESC,id);
+    CREATE INDEX IF NOT EXISTS serial_numbers
+      ON certificates(tenant,substr(serial,1,2),CAST(substr(serial,3) AS INTEGER) DESC);
     CREATE TABLE IF NOT EXISTS audit (
       tenant TEXT NOT NULL, certificate INTEGER NOT NULL, actor TEXT NOT NULL,
       kind TEXT NOT NULL CHECK(kind IN ('ISSUE','REVOKE')), at TEXT NOT NULL, operation TEXT,
