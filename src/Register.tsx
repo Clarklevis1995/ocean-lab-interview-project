@@ -1,3 +1,4 @@
+import {Issue} from './Issue'
 import {Details} from './Details'
 import {useState} from 'react'
 import {type Actor,type Filter,type Page,type Sort,useQuery} from './api'
@@ -19,6 +20,7 @@ function Pager({data,move}:{data:Page;move:(page:number)=>void}){
 }
 
 export function Register({actor}:{actor:Actor}) {
+  const [issue,setIssue]=useState(false)
   const [detail,setDetail]=useState<number|null>(null)
   const [draft,setDraft]=useState('')
   const [filter,setFilter]=useState<Filter>({q:'',sort:'issuedDate',dir:'desc'})
@@ -42,6 +44,7 @@ export function Register({actor}:{actor:Actor}) {
         <input aria-label="Search by learner name or serial number" placeholder="Search by learner name or serial number" value={draft} onChange={e=>setDraft(e.target.value)} />
         {(draft||filter.q)&&<button type="button" onClick={clear} aria-label="Clear search"><Icon name="clear"/></button>}
       </form>
+      <button className="btn primary" onClick={()=>setIssue(true)}><Icon name="plus"/>Issue certificates</button>
     </div>
     <section className="records" aria-label="Certificate records" aria-busy={!data&&!failed}>
       <div className="scroll"><table><thead><tr>{heading('learnerName','Learner')}<th scope="col">Course</th>{heading('serial','Serial number')}{heading('issuedDate','Issued')}<th scope="col">Status</th><th aria-label="Details"/></tr></thead>
@@ -58,6 +61,7 @@ export function Register({actor}:{actor:Actor}) {
       filter.q?<State icon="empty" title="No matching certificates" body="Check the spelling or try a different serial number." action="Clear search" onAction={clear}/>:
       <State icon="empty" title="No certificates" body="Issue certificates to eligible learners to get started."/>}
     </section>
+    {issue&&<Issue actor={actor} changed={reload} close={()=>setIssue(false)} view={id=>{setIssue(false);setDetail(id)}}/>}
     {detail!==null&&<Details actor={actor} id={detail} changed={reload} close={()=>setDetail(null)}/>}
   </main>
 }

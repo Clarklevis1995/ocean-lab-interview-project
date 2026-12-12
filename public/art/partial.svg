@@ -1,0 +1,29 @@
+<svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="28" height="28" fill="#DCE6E3"/>
+<g id="04.06   Partial failure" clip-path="url(#clip0_0_1)">
+<rect width="1440" height="960" transform="translate(-890 -145)" fill="white"/>
+<g id="Issue results" filter="url(#filter0_d_0_1)">
+<rect width="600" height="960" transform="translate(-50 -145)" fill="white"/>
+<g id="Result icon">
+<rect x="-14" y="-14" width="56" height="56" rx="28" fill="#FCF0ED"/>
+<g id="Alert triangle">
+<path id="Icon" d="M14 10.5002V15.1669M14 19.8336H14.0117M12.005 4.50357L2.12336 21.0002C1.91962 21.3531 1.81182 21.7531 1.81068 22.1605C1.80954 22.5679 1.9151 22.9686 2.11686 23.3225C2.31861 23.6765 2.60954 23.9714 2.96068 24.1781C3.31183 24.3847 3.71096 24.4958 4.11836 24.5002H23.8817C24.2891 24.4958 24.6882 24.3847 25.0394 24.1781C25.3905 23.9714 25.6814 23.6765 25.8832 23.3225C26.085 22.9686 26.1905 22.5679 26.1894 22.1605C26.1882 21.7531 26.0804 21.3531 25.8767 21.0002L15.995 4.50357C15.787 4.1607 15.4942 3.87721 15.1448 3.68047C14.7953 3.48373 14.401 3.38037 14 3.38037C13.599 3.38037 13.2047 3.48373 12.8553 3.68047C12.5058 3.87721 12.213 4.1607 12.005 4.50357Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#A63232"/>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_1" x="-86" y="-173" width="672" height="1032" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="8"/>
+<feGaussianBlur stdDeviation="18"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.0235294 0 0 0 0 0.117647 0 0 0 0 0.0941176 0 0 0 0.16 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_1"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_1" result="shape"/>
+</filter>
+<clipPath id="clip0_0_1">
+<rect width="1440" height="960" fill="white" transform="translate(-890 -145)"/>
+</clipPath>
+</defs>
+</svg>

@@ -1,7 +1,7 @@
 import {useState} from 'react'
 import {request,type Actor,type Certificate,useQuery} from './api'
 import {State,Icon,Status,dateLabel} from './ui'
-import {Panel,Facts,Guide} from './Panel'
+import {Panel,Facts} from './Panel'
 
 export function Details({id,actor,close,changed}:{id:number;actor:Actor;close:()=>void;changed:()=>void}) {
   const path='certificates/'+id
@@ -42,7 +42,7 @@ export function Details({id,actor,close,changed}:{id:number;actor:Actor;close:()
         ['Issued on',dateLabel(c.issuedDate)+' at '+c.issuedLocal.slice(-5)],
         ['Local time zone',c.timezone],['Organisation',actor.tenant]
       ]}/>
-      {c.status==='REVOKED'&&<Guide>This certificate has been revoked. It cannot be reissued in a new batch.</Guide>}
+      {c.status==='REVOKED'&&<div className="guide error"><Icon name="revoked"/>This certificate has been revoked. It cannot be reissued in a new batch.</div>}
     </>}
   </Panel>
 }

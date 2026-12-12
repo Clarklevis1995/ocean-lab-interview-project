@@ -169,3 +169,31 @@ dd{font-weight:600;text-align:right;overflow-wrap:anywhere}
   .certificate h3{font-size:28px}
   dl div {font-size:14px}
 }
+.explain{margin-top:17px}
+.picker{position:relative;margin:24px 0 36px;font-size:15px}
+.choice,.options button{display:flex;align-items:center;width:100%;padding:0 16px;gap:14px;font-size:17px}
+.choice {margin-top:10px;height:56px;border-radius:9px;border:1px solid #a8bdb6;justify-content:space-between}
+.choice[aria-expanded=true]{border-color:var(--green)}
+.options{position:absolute;z-index:1;top:calc(100% + 6px);width:100%;border-radius:10px;padding:7px;box-shadow:0 8px 18px #061e1829;border:1px solid var(--line);background:white;max-height:230px;overflow:auto}
+.options button{min-height:74px;border-radius:8px;flex-wrap:wrap;text-align:left}
+.options button:hover,.options button:focus-visible{background:var(--wash)}
+.options span{font-size:15px;color:var(--muted)}
+.roster-title{font-size:23px;margin:42px 0 8px}
+.people{border-top:1px solid var(--line);margin:28px 0 44px}
+.learner{display:flex;align-items:center;gap:14px;min-height:79px;border-bottom:1px solid var(--line)}
+.learner>.avatar{width:40px;height:40px}
+.learner p,.learner .link{font-size:15px;color:var(--muted);margin-top:4px}
+.learner .link{color:var(--green);display:block}
+.learner .badge{margin-left:auto;min-width:136px}
+.error{background:#fcf0ed;color:#872a23}
+.summary{font-size:28px;margin:20px 0 8px}
+.totals{display:flex;justify-content:space-around;align-items:center;text-align:center;border-radius:10px;background:#eff5f2;min-height:96px;margin:24px 0 36px;color:var(--muted)}
+.totals b{display:block;color:var(--pine);font-size:28px}
+.totals + .people{border:0}
+.sheet footer .issue-confirm{min-width:min(252px,60%)}
+.state progress{width:80%;accent-color:var(--green)}
+@media(max-width:500px){
+ .learner{gap:9px}
+ .learner .badge {min-width:0;padding:4px 8px}
+ .learner>.avatar{display:none}
+}

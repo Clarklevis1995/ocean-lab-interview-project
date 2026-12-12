@@ -1,0 +1,26 @@
+<svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="28" height="28" fill="#DCE6E3"/>
+<g id="04.04   Issuing   /   Submission locked">
+<rect width="1440" height="960" transform="translate(-706 -398)" fill="white"/>
+<g id="In progress" filter="url(#filter0_d_0_1)">
+<rect x="-236" y="-46" width="500" height="256" rx="20" fill="white"/>
+<g id="Processing">
+<rect x="-14" y="-14" width="56" height="56" rx="28" fill="#EFF5F2"/>
+<g id="Award">
+<path id="Icon" d="M9.5785 16.2051L8.16683 26.8334L14.0002 23.3334L19.8335 26.8334L18.4218 16.1934M22.1668 9.33342C22.1668 13.8437 18.5105 17.5001 14.0002 17.5001C9.48984 17.5001 5.8335 13.8437 5.8335 9.33342C5.8335 4.82309 9.48984 1.16675 14.0002 1.16675C18.5105 1.16675 22.1668 4.82309 22.1668 9.33342Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#006B53"/>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_1" x="-272" y="-74" width="572" height="328" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="8"/>
+<feGaussianBlur stdDeviation="18"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.0235294 0 0 0 0 0.117647 0 0 0 0 0.0941176 0 0 0 0.16 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_1"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_1" result="shape"/>
+</filter>
+</defs>
+</svg>
