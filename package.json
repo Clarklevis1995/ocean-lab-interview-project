@@ -15,7 +15,8 @@
     "test:all": "npm test && npm run test:load",
     "test:coverage": "node --test --experimental-test-coverage --test-coverage-include='server/*.js' test/*.test.js",
     "build": "tsc --noEmit && vite build",
-    "dev": "vite"
+    "dev": "vite",
+    "seed:review": "node scripts/review.js"
   },
   "dependencies": {
     "@fastify/static": "^9.3.0",
