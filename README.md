@@ -1,12 +1,12 @@
-# Banksia Learning 多租户证书管理台
+# Banksia Learning · Certificate register
 
-**简体中文** · [English](README.en.md) · [产品需求](PRD.md) · [浏览器验收](verification/browser.md)
+**English** · [简体中文](README.zh-CN.md) · [Product requirements (Chinese)](PRD.md) · [Browser checks (Chinese)](verification/browser.md)
 
-管理员可以按租户查询证书、为整门课程批量发证、撤销证书和导出 CSV。**一个命令即可启动前端、后端和数据库**，无需单独安装 SQLite 或启动数据库服务。
+Administrators can search certificates within their tenant, issue certificates to a course roster, revoke certificates and export filtered CSV files. **One command starts the frontend, API and database.** SQLite runs inside Node.js and needs no separate installation or service.
 
-## 一键启动
+## Start the application
 
-准备 **Node.js 24.14.0 或更高版本**和 **npm**。首次安装需要网络或完整的 npm 缓存。以下命令使用 macOS、Linux 或 WSL 的 shell。已在仓库根目录时直接运行最后一行。
+Use **Node.js 24.14.0 or later** and **npm**. The first install needs network access or a populated npm cache. The examples use a shell on macOS, Linux or WSL. If you are already in the repository root, run just the last line.
 
 ```sh
 git clone https://github.com/Clarklevis1995/ocean-lab-interview-project.git
@@ -14,35 +14,35 @@ cd ocean-lab-interview-project
 ./scripts/start.sh
 ```
 
-看到 `Server listening` 后打开 **[http://127.0.0.1:3000](http://127.0.0.1:3000)**。首次进入时，Alice 在 East 看到 `E-001`。从右上角切换到 Bob，West 仅显示 `W-001`。按 `Ctrl+C` 停止服务。
+When the terminal prints `Server listening`, open **[http://127.0.0.1:3000](http://127.0.0.1:3000)**. In a fresh demo, Alice sees `E-001` in East. Switch to Bob in the top-right menu to see only `W-001` in West. Press `Ctrl+C` to stop the server.
 
-如果出现 `EADDRINUSE`，换个端口启动并打开 [http://127.0.0.1:3200](http://127.0.0.1:3200)。
+If the terminal shows `EADDRINUSE`, choose another port and open [http://127.0.0.1:3200](http://127.0.0.1:3200).
 
 ```sh
 PORT=3200 ./scripts/start.sh
 ```
 
-| 组件 | 启动脚本自动完成的工作 |
+| Component | What the startup script does |
 | --- | --- |
-| 前端 | `npm ci` 按锁文件安装依赖，`npm run build` 检查 TypeScript 并用 Vite 将 React 应用构建到 `dist/`。 |
-| 数据库 | Node.js 内置 SQLite 创建 `data/demo.sqlite`、表及初始数据。重启保留发证、撤销及审计记录。 |
-| 后端 | Fastify 在同一个端口提供前端静态文件和 `/api` 接口。浏览器只需打开一个地址。 |
+| Frontend | `npm ci` installs the locked dependencies. `npm run build` checks TypeScript and builds the React app into `dist/` with Vite. |
+| Database | Node's built-in SQLite creates `data/demo.sqlite`, its tables and initial records. Issuances, revocations and audit entries persist across restarts. |
+| Backend | Fastify serves the built frontend and `/api` on the same port. Open a single URL in your browser. |
 
-构建后可用 `npm start` 快速重启。使用自定义端口或数据库时，重启也要传入相同的环境变量。前端代码或依赖变更后，重新运行 `./scripts/start.sh`。
+After the first build, use `npm start` for a quick restart. Pass the same environment variables again if you customised the port or database. Run `./scripts/start.sh` again after changing frontend code or dependencies.
 
-## 一键生成原始数据
+## Generate sample data with one command
 
-默认启动已包含演示数据。若只想生成数据库，在项目根目录任选一条命令即可。造数命令只用 Node.js 内置模块，可在启动服务前执行。
+The default startup already seeds the demo. To generate a database independently, choose a command below from the repository root. The seed scripts use only built-in Node.js modules and can run before the server starts.
 
-| 用途 | 命令 | 默认文件 | 初始数据 |
+| Purpose | Command | Default file | Initial data |
 | --- | --- | --- | --- |
-| 基础演示 | `npm run seed` | `data/demo.sqlite` | 2 个租户、2 名管理员、3 门课程、7 条报名和 2 张证书 |
-| 分页与撤销验收 | `npm run seed:review` | `data/review.sqlite` | East 21 张，含 1 张已撤销证书，West 1 张 |
-| 批量导出压测 | `npm run seed:load` | `data/load.sqlite` | East 100,000 张，West 1 张含 LOAD 的对照证书 |
+| Basic demo | `npm run seed` | `data/demo.sqlite` | 2 tenants, 2 admins, 3 courses, 7 enrolments and 2 certificates |
+| Pagination and revocation | `npm run seed:review` | `data/review.sqlite` | 21 East certificates including 1 revoked, plus 1 West certificate |
+| Bulk export | `npm run seed:load` | `data/load.sqlite` | 100,000 East certificates and 1 West control record matching LOAD |
 
-### 切换数据集
+### Choose a dataset
 
-以下两条启动命令任选其一。首次运行验收库命令前，先执行一次 `npm run seed:review`。压测库首次启动会自动生成数据。
+Each command below starts its own server. Run `npm run seed:review` once before using the review database. The load database is generated automatically on first startup.
 
 ```sh
 DB_PATH=data/review.sqlite PORT=3100 ./scripts/start.sh
@@ -52,49 +52,47 @@ DB_PATH=data/review.sqlite PORT=3100 ./scripts/start.sh
 DATASET=load PORT=3200 ./scripts/start.sh
 ```
 
-分别打开 [分页验收页](http://127.0.0.1:3100) 或 [压测数据页](http://127.0.0.1:3200)。在压测库中以 Alice 搜索 `LOAD` 应有 100,000 条结果。
+Open the [review app](http://127.0.0.1:3100) or the [load dataset](http://127.0.0.1:3200). Searching for `LOAD` as Alice in the load dataset should return 100,000 records.
 
-### 保留已有数据
+### Keep existing data
 
-重复执行演示或压测造数命令时，`created: false` 表示复用原库。两种模式不能共用同一个文件。验收库脚本遇到已有文件会退出。若需从零演示，给新库取一个未用过的文件名即可。
+When reseeding a demo or load database, `created: false` means the script reused the existing records. The two modes cannot share a file. The review script refuses to overwrite an existing file. To start fresh without losing changes, choose an unused filename.
 
 ```sh
 npm run seed -- --db data/fresh.sqlite
 DB_PATH=data/fresh.sqlite ./scripts/start.sh
 ```
 
-压测造数也支持 `-- --db`。自定义验收库使用 `DB_PATH=data/review2.sqlite npm run seed:review`，启动时传入相同的 `DB_PATH`。
+The load seed also accepts `-- --db`. For a custom review file, use `DB_PATH=data/review2.sqlite npm run seed:review` and pass the same `DB_PATH` at startup.
 
-## 前后端分开开发
+## Develop the frontend and backend separately
 
-需要前端热更新时，先在终端一运行以下命令。Fastify 使用默认 3000 端口并自动打开演示库。
+For hot reload, run the following in terminal one. Fastify uses port 3000 by default and opens the demo database automatically.
 
 ```sh
 npm ci --no-fund --no-audit --ignore-scripts
 npm start
 ```
 
-在终端二运行 `npm run dev`，打开 Vite 输出的地址。Vite 将 `/api` 代理到 `http://127.0.0.1:3000`。若修改后端端口，请同步更新 [Vite 配置](vite.config.js)。页面参照 [Banksia Learning 设计稿](https://www.figma.com/design/knZkKMZzZFeK0WsjgEf2Qd/?node-id=0-1)，按 PRD 每页显示 20 条，支持可选 CSV 状态列和撤销确认。
+Run `npm run dev` in terminal two and open the URL printed by Vite. Vite proxies `/api` to `http://127.0.0.1:3000`. Update the [Vite configuration](vite.config.js) if you change the API port. The interface follows the [Banksia Learning design](https://www.figma.com/design/knZkKMZzZFeK0WsjgEf2Qd/?node-id=0-1) with 20 records per page, an optional CSV status column and revocation confirmation as specified in the PRD.
 
-## 快速验证
+## Run tests
 
 ```sh
 ./scripts/quick-test.sh
 ```
 
-脚本在依赖缺失时按锁文件执行 npm ci，首次安装需要网络或完整缓存。快速测试使用独立临时数据库和 Fastify 请求注入，无需预先启动服务、开放端口或生成样例库。任一断言失败均以非零状态退出。
+The script installs missing dependencies from the lockfile. Fast tests use temporary databases and Fastify request injection. They require no running server, open ports or pre-generated fixtures. A failed assertion produces a non-zero exit code.
 
 ```sh
 ./scripts/quick-test.sh --full
 ```
 
-全量模式追加真实 HTTP 压测，自动造数、启动两个独立的 Fastify 实例、检查数据并关闭服务。需要允许 127.0.0.1 两个临时端口。测试结束后自动清理临时数据库，正常运行不会写入 data/。安装依赖后也可分别执行 `npm test`、`npm run test:load` 或 `npm run test:coverage`。覆盖率命令只统计快速测试。
+Full mode adds an HTTP load test using two independent Fastify instances, each with its own event loop and SQLite connection to the same temporary database. Allow two temporary loopback ports. The test generates its own data, shuts the instances down and removes its temporary files. It leaves `data/` untouched. With dependencies installed, you can also run `npm test`, `npm run test:load` or `npm run test:coverage`. Coverage measures the fast suite only.
 
-## API 调用示例
+## API examples
 
-保持服务运行，在另一终端执行。若使用其他端口，请同步修改 `base`。
-
-请求头 `X-Actor` 可取 `alice@east.test` 或 `bob@west.test`。仅供本地演示，身份由客户端选择。以下示例会写入演示库，重复请求同一键返回同一批次结果。
+Keep the server running and use another terminal. Adjust `base` if you changed the port. The local demo accepts `alice@east.test` or `bob@west.test` in the `X-Actor` header. The issuance example writes to the database. Repeating the same request with the same key returns the original batch.
 
 ```sh
 base=http://127.0.0.1:3000/api
@@ -106,43 +104,43 @@ curl -sS -H "$actor" "$base/certificates?sort=learnerName&dir=asc"
 curl -sS -H "$actor" "$base/certificates.csv?q=Chen&includeStatus=true"
 ```
 
-## 验收复现
+## Reproduce the acceptance checks
 
-运行完整脚本可重现下表所有场景。快速测试中标注的场景也可单独运行，例如 `node --test --test-name-pattern=A4 test/*.test.js`。A6 的默认压测库由脚本临时创建，两个实例各自使用独立的 SQLite 连接和事件循环。
+Run the full suite for all scenarios. To select a fast test, use a command such as `node --test --test-name-pattern=A4 test/*.test.js`.
 
-| 场景 | 操作与判定 |
+| Case | Expected behaviour |
 | --- | --- |
-| A1 | Bob 指定 East，查询列表、导出、详情、名册，尝试发证和撤销。只能读取 West，跨租户资源返回 404，表计数不变。 |
-| A2 | 同键同正文并发提交，并关闭服务再启动重放。批次、序列号、结果完全相同，每个实际签发只有一个 ISSUE。 |
-| A3 | 首次成功后，同键更换课程或额外字段须返回 409。原始结果仍可重放。 |
-| A4 | 初始 E1 签发 1、跳过 2。另加一名合格学员，在其审计写入时注入故障。仅该人回滚，故障解除后新键只补签该人。模拟批次结果写入失败时整批回滚。 |
-| A5 | 对相同 UTC 时间 2026-01-10T13:30:00Z 检查 East 本地 01-11 00:30、West 本地 01-10 21:30。检查冬夏偏移、回拨重复小时、同日期排序、CSV 日期。 |
-| A6 | 见下方。运行 `npm run test:load`，任何漏行、错序、重复、串租户、超时或审计异常都导致测试失败。 |
-| A7 | 并发撤销同一 ID 十次，核对仅一次状态变化和一条 REVOKE。再次批量发证跳过已撤销者，默认导出四列，附加状态列时显示 REVOKED。 |
+| A1 | Bob can read only West data even when specifying East. Cross-tenant certificate, roster, issuance and revocation requests return 404. Exports remain scoped and row counts stay unchanged. |
+| A2 | Concurrent submissions with identical keys and bodies, including a replay after restart, return the same batch, serials and outcomes. Each new certificate has one ISSUE entry. |
+| A3 | Reusing a key with a different course or changed fields returns 409. The original request still replays successfully. |
+| A4 | E1 initially issues 1 and skips 2. Inject an audit failure for an extra eligible learner. Only that learner rolls back. Retry with a fresh key after recovery to issue only the missing certificate. A failure to persist the batch result rolls back the entire batch. |
+| A5 | The instant `2026-01-10T13:30:00Z` displays as 11 Jan 00:30 in East and 10 Jan 21:30 in West. Tests cover seasonal offsets, repeated local hours, same-date ordering and CSV dates. |
+| A6 | Run `npm run test:load`. Missing, duplicate, misordered or cross-tenant rows, timeouts and audit mismatches fail the test. |
+| A7 | Ten concurrent revocations of the same ID produce one transition and one REVOKE entry. Reissuing skips revoked certificates. The default CSV has four columns. The optional fifth shows REVOKED. |
 
-## 十万行与并发写入的核对方法
+## Verify bulk exports and concurrent writes
 
-1. Alice 搜索 LOAD，按姓名升序导出两次。对每次 HTTP 请求从发起到接收完毕计时，每次小于 60 秒。第一份收到首块后并发请求同一实例的列表，须在下载结束前收到正确总数及分页数据。
-2. 预期数据独立于查询生成。对 0 至 99,999 的序号 i，姓名为 User 加三位补零的 i 取模 100，证书为 LOAD- 加六位补零的 i。课程为 Safety 101，本地日期为 2026-01-11。按姓名组、再按序号遍历，逐行校验四列，并比较两次 SHA-256。改搜 User00，按姓名降序须有 10,000 条，同名仍按 ID 升序。
-3. 在另一次带状态的导出启动后，向两个实例发出 128 个并发写请求。12 次同键请求为 E2 中 5,000 名合格学员发证，16 次不同键请求竞争 E1 的两个合格名额，100 次撤销命中 25 张不同证书。压测库与演示库初始报名状态有差异，压测库的初始 East 证书均属于 EL 课程。
-4. 正在导出的快照仍应全部有效，新查已撤销证书应显示 REVOKED。逐人比对 E2 的返回值与落库记录。期末两租户合计 105,003 张证书、105,003 条 ISSUE 和 25 条 REVOKE。执行 SQLite 完整性及外键检查，核对业务唯一性、报名完成情况、批次计数、证书与审计一一对应。
-5. 再向两实例发送 32 个交错请求，覆盖原键原文重放、原键换课、原键更改字段及跨租户调用。要求原始结果保持不变，冲突返回 409、跨租户返回 404。不得新增批次、证书或审计。
+1. As Alice, search for LOAD and export twice in ascending learner order. Each download must finish within 60 seconds. After the first chunk, request a list from the same instance and check its total and page before the download completes.
+2. Generate expected rows independently. For each index i from 0 to 99,999, the name is User followed by i modulo 100 padded to three digits. The serial is LOAD- followed by i padded to six digits. Expect Safety 101 and local date 2026-01-11. Check all four fields in name and ID order and compare SHA-256 hashes. A descending User00 search must return 10,000 rows from User009 to User000, with ascending IDs for ties.
+3. During another export with status, send 128 concurrent writes to both instances. Twelve requests share a key for 5,000 eligible E2 learners. Sixteen distinct keys compete for two eligible E1 learners. One hundred revocation requests target 25 certificates. In the load fixture, all initial East certificates belong to EL.
+4. The open export snapshot must still show active certificates while new queries see revocations. Reconcile E2 results per learner. Expect 105,003 certificates, 105,003 ISSUE entries and 25 REVOKE entries across both tenants. Check SQLite integrity, foreign keys, uniqueness, eligibility, batch counts and audit links.
+5. Send 32 more requests mixing identical replays, changed courses, changed fields and cross-tenant access. Expect original results, 409 conflicts or 404 responses as appropriate. No additional batches, certificates or audit entries may appear.
 
-## 管理员端到端验收
+## Browser checks and recovery
 
-详见 [浏览器复验记录](verification/browser.md)。常规流程使用独立验收库。执行 `node scripts/rehearse.js` 可以在 [故障演练页](http://127.0.0.1:3101) 复测错误恢复。它只修改临时数据库，按 Ctrl+C 退出后清理。启动前需要已完成前端构建。
+See the [browser report](verification/browser.md). After building the frontend, run `node scripts/rehearse.js` and open the [recovery demo](http://127.0.0.1:3101). It uses a temporary database and removes it on `Ctrl+C`.
 
-- 首次请求列表和 CSV 分别失败一次，点击重试后恢复。搜索 slow 会延迟三秒，此时可切换至空库 West。
-- 第一次提交发证时，演练服务在事务已提交后替换返回结果。刷新并重新打开发证面板，使用 Retry original batch，核对原序列号与原批次的逐人结果。重试键只保留在当前标签页的会话存储，按管理员隔离。
-- 本地模拟身份通过请求头传入，实际部署前必须替换身份来源。PRD 为开发前的评审基线，功能交付与验证进度以当前 README 和 verification 目录为准。
+- The first list and CSV requests each fail once. Retry both. Searching for `slow` delays the response by three seconds so you can switch to an empty West tenant while the request is pending.
+- The first issuance commits before the demo simulates a lost response. Refresh, reopen the panel and select **Retry original batch**. Verify the original serial and per-learner results. Retry keys are scoped to the current tab and administrator.
+- The PRD records the original design. This README and the verification directory describe the implemented and tested behaviour.
 
-## 适用范围
+## Limitations
 
-本地检查覆盖上述数据规模、并发突发和指定故障。SQLite 写事务串行执行，超长批次会占用对应服务实例的主线程。尚未验证长期持续负载、磁盘耗尽或强制断电。针对单机演示，未接入生产身份验证。浏览器验证覆盖桌面画板与默认窄窗口，未覆盖全部终端或浏览器版本。
+The local demo trusts a client-selected identity header. Replace it with authenticated identity before deployment. SQLite serialises writes, so a long batch may block the serving instance's main thread. The tests cover the specified bursts and failure cases. Sustained traffic, disk exhaustion and sudden power loss remain untested. Browser checks cover desktop and narrow windows on the test machine.
 
-## 2026 年 12 月 12 日本机复验
+## Local results on 12 December 2026
 
-macOS arm64，Node.js 26.13.1，SQLite 3.54.1。30 项快速测试与 1 项综合压测通过。两次十万行导出分别用时 266 ms、191 ms，哈希一致。首轮列表在导出开始后 157 ms 返回。128 个并发写请求用时 194 ms，另测 32 个并发重放及冲突请求。数据库完整性、外键和业务对账均通过。以上为一次本机记录，耗时随环境波动。
+On macOS arm64 with Node.js 26.13.1 and SQLite 3.54.1, all 30 fast tests and the load test passed. Two 100,000-row exports took 266 ms and 191 ms with identical hashes. The concurrent list returned 157 ms after export began. The 128 concurrent writes took 194 ms, followed by 32 replay and conflict checks. Integrity, foreign key and business reconciliation checks passed. Timings vary by machine.
 
-- [原始测试输出、耗时和文件哈希](verification/full-test.txt)
-- [快速测试覆盖率](verification/coverage.txt)
+- [Test output, timings and hashes](verification/full-test.txt)
+- [Fast test coverage](verification/coverage.txt)
