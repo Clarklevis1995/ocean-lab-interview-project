@@ -41,7 +41,9 @@ export function buildApp({ path, mode = 'demo', logger = false }) {
     return reply.code(503).send({ error: 'Service unavailable' })
   })
   api.get('/api/courses', async (req) =>
-    db.prepare('SELECT id,title FROM courses WHERE tenant=? ORDER BY id').all(req.actor.tenant),
+    db.prepare(`SELECT c.id,c.title, (SELECT count(*) FROM enrollments e
+      WHERE e.tenant=c.tenant AND e.course=c.id) AS enrolments
+      FROM courses c WHERE c.tenant=? ORDER BY c.id`).all(req.actor.tenant),
   )
   api.get('/api/courses/:id/enrollments', async (req) => roster(db, req.actor.tenant, req.params.id))
   api.get('/api/certificates', async (req) => list(db, req.actor, req.query))

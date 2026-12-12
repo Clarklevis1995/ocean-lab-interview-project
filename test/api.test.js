@@ -37,7 +37,7 @@ test('A1 actor header, course scope, roster, list, CSV, detail, issue and revoke
   for (const actor of [null, 'nobody']) await send('courses', { actor, code: 401 })
   const west = { actor: bob }
   const missing = { ...west, code: 404 }
-  assert.deepEqual(await send('courses', west), [{ id: 'W1', title: 'Safety 101' }])
+  assert.deepEqual(await send('courses', west), [{ id: 'W1', title: 'Safety 101', enrolments: 3 }])
   assert.equal((await send('courses/W1/enrollments', west)).length, 3)
   await send('courses/E1/enrollments', missing)
   assert.deepEqual(await send('certificates/1', missing), await send('certificates/999', missing))
@@ -102,5 +102,20 @@ test('A5/A7 local display, repeat revoke and both export formats', async (t) => 
   assert.deepEqual(normal[1], ['Chen Yu', 'Safety 101', 'E-001', '2026-01-11'])
   assert.deepEqual(status[1], [...normal[1], 'REVOKED'])
   assert.equal(count(db, "audit WHERE kind='REVOKE'"), 1)
+  consistent(db)
+})
+
+test('course counts, serial preview and stable per-tenant numbering including empty rosters',async t=>{
+  const {db,send}=setup(t)
+  db.exec("INSERT INTO courses VALUES ('East','E3','Empty')")
+  const courses=await send('courses')
+  assert.deepEqual(courses.map(c=>c.enrolments),[3,1,0])
+  const empty=await send('issuances',{body:{courseId:'E3'},key:'empty'})
+  assert.deepEqual(empty.outcomes,[])
+  const data=await send('issuances',{body:{courseId:'E1'},key:'key'})
+  assert.equal(data.outcomes[0].serial,'E-002')
+  assert.equal(data.outcomes[2].serial,'E-001')
+  assert.equal((await send('courses/E1/enrollments'))[0].serial,'E-002')
+  assert.equal((await send('issuances',{actor:bob,body:{courseId:'W1'},key:'key'})).outcomes[0].serial,'W-002')
   consistent(db)
 })

@@ -52,7 +52,7 @@ export function roster(db, tenant, course) {
   }
   return db
     .prepare(
-      `SELECT e.learner AS learnerId,l.name AS learnerName,e.completed,c.status
+      `SELECT e.learner AS learnerId,l.name AS learnerName,e.completed,c.status,c.serial
     FROM enrollments e JOIN learners l ON l.tenant=e.tenant AND l.id=e.learner
     LEFT JOIN certificates c ON c.tenant=e.tenant AND c.course=e.course AND c.learner=e.learner
     WHERE e.tenant=? AND e.course=? ORDER BY e.learner`,
@@ -97,6 +97,10 @@ export function issue(db, actor, key, body) {
       return JSON.parse(prior.result)
     }
     const rows = roster(db, tenant, body.courseId)
+    // The IMMEDIATE transaction serialises allocation across app instances.
+    const prefix = tenant[0] + '-'
+    let sequence = db.prepare(`SELECT coalesce(max(CAST(substr(serial,3) AS INTEGER)),0) AS n
+      FROM certificates WHERE tenant=? AND serial GLOB ?`).get(tenant,prefix+'[0-9]*').n
     const operationId = randomUUID()
     const time = new Date().toISOString()
     const date = localTime(time, timezone).slice(0, 10)
@@ -114,11 +118,11 @@ export function issue(db, actor, key, body) {
       const reason = skipReason(row)
       if (reason) {
         counts.skipped++
-        return { learnerId, learnerName, outcome: 'skipped', reason }
+        return { learnerId, learnerName, outcome: 'skipped', reason, serial: row.serial }
       }
       db.exec('SAVEPOINT one_learner')
       try {
-        const serial = randomUUID()
+        const serial = prefix + String(++sequence).padStart(3,'0')
         const { lastInsertRowid: certificateId } = requireWrite(
           cert.run(tenant, body.courseId, learnerId, serial, time, date),
         )
